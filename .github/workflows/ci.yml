@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install (CPU-only torch)
+        run: |
+          uv venv --python 3.14 .venv
+          uv pip install --python .venv/bin/python -r requirements.txt \
+            --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+      - name: Test suite (key-free)
+        run: .venv/bin/python -m pytest -m "not slow"
+      - name: Code-review audit
+        run: |
+          .venv/bin/python - <<'EOF'
+          from src.agents.code_review import run_full_audit
+          r = run_full_audit()
+          for c in r.checks:
+              if c.status != "pass":
+                  print(c.status.upper(), c.check_id, c.title, "|", c.evidence)
+          print(r.passed, "passed,", r.failed, "failed,", r.warned, "warned")
+          raise SystemExit(1 if r.failed else 0)
+          EOF
