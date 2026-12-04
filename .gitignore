@@ -1,0 +1,48 @@
+# Environments & secrets (the OpenRouter key lives ONLY in st.session_state — never on disk)
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Runtime state (vector stores, caches, telemetry, dev audit chain)
+storage/
+logs/*
+!logs/.gitkeep
+
+# Generated synthetic corpus (contains synthetic PHI-like fixtures for redaction demos)
+data/synthetic/
+data/generated/
+
+# Databases / indexes / models
+*.sqlite
+*.sqlite3
+*.db
+*.faiss
+*.index
+models/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Per-user Claude Code overrides (never publish)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Tool artefacts
+.coverage
+htmlcov/
+build/
+dist/
+.ipynb_checkpoints/

@@ -1,0 +1,20 @@
+[project]
+name = "healthcare-rag-capstone"
+version = "0.1.0"
+description = "6-stage configurable Healthcare & Life Sciences RAG + multi-agent system (Streamlit + OpenRouter), governed by Claude Code skills and hooks."
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+markers = [
+    "slow: tests that load real ML models or touch the network (deselect with -m 'not slow')",
+    "network: tests that require internet access",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

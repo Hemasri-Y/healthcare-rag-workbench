@@ -1,0 +1,39 @@
+# Healthcare & Life Sciences 6-Stage RAG Capstone — verified on Python 3.14
+# Install (CPU torch keeps the download small):
+#   uv venv --python 3.14 .venv && uv pip install --python .venv/bin/python -r requirements.txt \
+#       --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+
+# UI
+streamlit>=1.68,<2
+
+# Schemas / HTTP
+pydantic>=2.14,<3
+httpx>=0.29,<1
+tenacity>=9.2,<10
+
+# Stage 1 — ingestion
+pypdf>=7.2,<8
+python-docx>=1.2,<2
+fpdf2>=2.9,<3            # synthetic PDF corpus generation
+
+# Stage 3 — tokenization / lexical prep
+tiktoken>=0.14,<1
+transformers>=5.26,<6
+nltk>=3.10,<4
+
+# Stage 4 — embeddings
+sentence-transformers>=6.3,<7
+torch>=2.15                # CPU build recommended (see extra-index-url above)
+numpy>=2.5,<3
+
+# Stage 5 — indexing & fusion
+faiss-cpu>=1.16,<2
+rank-bm25>=0.2.2,<1
+
+# Stage 6 — vector databases
+chromadb>=1.5,<2
+qdrant-client>=1.20,<2
+
+# Dev / test
+pandas>=3.1,<4
+pytest>=9.2,<10
