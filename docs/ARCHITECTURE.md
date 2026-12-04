@@ -67,7 +67,7 @@ and the `code-review-agent` subagent encode the review rules; `src/agents/code_r
 plus a failure-injection suite) and powers the Streamlit "Code-Review & Debug Console".
 
 ## Testing strategy
-Offline by default: `HashingEmbedder` for embeddings, `httpx.MockTransport` for OpenRouter, temp directories for storage. Tests that load
+Key-free and model-free by default (tiktoken fetches two small BPE files on first run): `HashingEmbedder` for embeddings, `httpx.MockTransport` for OpenRouter, temp directories for storage. Tests that load
 real models are marked `slow`. PHI-shaped values and fake keys are built at runtime by `src/core/synthetic_phi.py`, so the repository
 contains no key- or PHI-shaped literals (the audit scans for them).
 

@@ -24,7 +24,7 @@ the LLM router, the grounded-synthesis prompt and citation validation are the ot
 ```bash
 uv venv --python 3.14 .venv && uv pip install --python .venv/bin/python -r requirements.txt \
   --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
-.venv/bin/python -m pytest -m "not slow"          # offline suite (pytest addopts already include -q)
+.venv/bin/python -m pytest -m "not slow"          # key-free suite (pytest addopts already include -q)
 .venv/bin/python -m pytest -m slow -s             # real BGE-large golden-query recall (needs cached model)
 .venv/bin/streamlit run app.py
 ```

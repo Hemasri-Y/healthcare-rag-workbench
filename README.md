@@ -59,10 +59,10 @@ Open Claude Code **with this folder as the project root** so the following load:
 
 ## Testing
 ```bash
-.venv/bin/python -m pytest -m "not slow"     # offline: no key, network or model download — 575 pass, 10 xfail (documented gaps)
+.venv/bin/python -m pytest -m "not slow"     # needs no API key and no model weights — 575 pass, 10 xfail (documented gaps)
 .venv/bin/python -m pytest -m slow -s        # real BGE-large: golden-query recall@5 over the synthetic corpus
 ```
-Tests build PHI-shaped values and fake keys at runtime (`src/core/synthetic_phi.py`), so the repository itself contains no key- or PHI-shaped literals. CI runs the offline suite and the code-review audit on every push.
+Tests build PHI-shaped values and fake keys at runtime (`src/core/synthetic_phi.py`), so the repository itself contains no key- or PHI-shaped literals. CI runs this key-free suite and the code-review audit on every push.
 
 ## Repository layout
 ```
@@ -74,7 +74,7 @@ src/agents/             triage · ReAct loop + circuit breaker · grounded synth
 src/ui/                 testable UI helpers
 hooks/                  PreToolUse guard · PostToolUse audit
 .claude/                settings, skills, code-review subagent
-tests/                  offline-first test suite
+tests/                  key-free test suite (real-model tests are marked slow)
 docs/ARCHITECTURE.md    diagrams, invariants, extension points
 ```
 Runtime state (`storage/`, `logs/`, `data/synthetic/`) is git-ignored.
